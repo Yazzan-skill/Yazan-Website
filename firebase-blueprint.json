@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "contact_messages": {
+      "title": "Contact Message",
+      "description": "Messages sent via the contact form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Sender's name" },
+        "email": { "type": "string", "format": "email", "description": "Sender's email" },
+        "subject": { "type": "string", "description": "Message subject" },
+        "message": { "type": "string", "description": "Message content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was sent" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "projects": {
+      "title": "Project",
+      "description": "Portfolio projects",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["Short-form Video", "Long-form Video"] },
+        "image": { "type": "string", "description": "Thumbnail URL" },
+        "videoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "image", "videoUrl", "createdAt"]
+    },
+    "site_settings": {
+      "title": "Site Settings",
+      "description": "Global settings for the website",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "discordUrl": { "type": "string" }
+      }
+    },
+    "user_generations": {
+      "title": "User Generation",
+      "description": "AI generated content by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "url": { "type": "string" },
+        "prompt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "url", "prompt", "createdAt"]
+    },
+    "support_chats": {
+      "title": "Support Chat",
+      "description": "Support chat session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastUpdatedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["open", "closed"] }
+      },
+      "required": ["userId", "userName", "lastUpdatedAt", "status"]
+    },
+    "support_messages": {
+      "title": "Support Message",
+      "description": "Individual message in a support chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "contact_messages": {
+      "schema": "contact_messages",
+      "description": "Collection of contact messages"
+    },
+    "projects": {
+      "schema": "projects",
+      "description": "Portfolio projects"
+    },
+    "site_settings": {
+      "schema": "site_settings",
+      "description": "Global site settings"
+    },
+    "user_generations": {
+      "schema": "user_generations",
+      "description": "User AI generations"
+    },
+    "support_chats": {
+      "schema": "support_chats",
+      "description": "Support chat sessions"
+    },
+    "support_messages": {
+      "schema": "support_messages",
+      "description": "Support chat messages"
+    }
+  }
+}
